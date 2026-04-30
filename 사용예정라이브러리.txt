@@ -1,0 +1,2 @@
+https://gorhom.dev/react-native-bottom-sheet/ --> 지도 앱에서 사용하면 지릴 듯.
+yarn add react-native-modalize react-native-gesture-handler --> 음식 카테고리 선택에 사용
