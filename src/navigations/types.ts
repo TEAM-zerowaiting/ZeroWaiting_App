@@ -1,4 +1,3 @@
-import { orderedMenuItem } from '../type/PostType';
 import {
     FollowTabNavigationScreenParams,
     HomeStackNavigationScreenParams,
@@ -40,14 +39,8 @@ export type RootStackParamList = {
 export type MainTabParamList = {
     HomeStack: HomeStackNavigationScreenParams;
     MyProfileStack: MyProfileStackNavigationScreenParams;
-    Posts: undefined;
-    WritePost: {
-        shopName: string;
-        shopImages: string[];
-        rating: number;
-        orderedMenus: orderedMenuItem[];
-        review: boolean;
-    };
+    Search: undefined;
+    Map: undefined;
     MyUsingDetail: undefined;
 };
 

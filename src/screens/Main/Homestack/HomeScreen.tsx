@@ -5,7 +5,6 @@ import { HomeStackParamList } from '../../../navigations/types';
 import { CategoryButton } from '../../../components/homeStack/categoryButton/CategoryButton';
 import { HomeStyle } from '../../../styles/HomeStyle';
 import { StoresList } from '../../../components/homeStack/recomendStores/StoresList';
-import { MyFollowingPostsList } from '../../../components/homeStack/myFollowingPosts/MyFollowingPostsList';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Gray } from '../../../styles/colors/Primary';
 import { HomeAd } from '../../../components/ad/HomeAd';
@@ -20,7 +19,6 @@ function HomeScreen({}: HomeProps) {
       <ScrollView style={HomeStyle.scrollView}>
         <HomeAd />
         <CategoryButton indexNum={16} Category={false} />
-        <MyFollowingPostsList />
         <StoresList StoreListTitle="타임어택" StoreListSubTitle="" />
         <StoresList StoreListTitle="최근 방문했어요" StoreListSubTitle="" />
         <StoresList StoreListTitle="할인/이벤트 가게만" StoreListSubTitle="" />
