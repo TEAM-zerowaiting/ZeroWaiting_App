@@ -6,7 +6,9 @@ export const initialAuthState: authFormState = {
   password: '',
   passwordConfirm: '',
   nickName: '',
-  phone: '',
+  phoneFirst: '',
+  phoneSecond: '',
+  phoneThird: '',
 };
 
 // 리듀서 함수
@@ -20,8 +22,12 @@ export function authFormReducer(state: authFormState, action: authFormAction): a
       return { ...state, passwordConfirm: action.payload };
     case 'SET_NICKNAME':
       return { ...state, nickName: action.payload };
-    case 'SET_PHONE':
-      return { ...state, phone: action.payload };
+    case 'SET_PHONE_FIRST':
+      return { ...state, phoneFirst: action.payload };
+    case 'SET_PHONE_SECOND':
+      return { ...state, phoneSecond: action.payload };
+    case 'SET_PHONE_THIRD':
+      return { ...state, phoneThird: action.payload };
     default:
       return state;
   }

@@ -1,14 +1,14 @@
 /* eslint-disable react-native/no-inline-styles */
 import React, { useReducer, useRef } from 'react';
-import { Alert, TextInput, View } from 'react-native';
+import { Alert, Text, TextInput, View } from 'react-native';
 import { MainButton } from '../../Buttons/MainButton';
 import { authFormReducer, initialAuthState } from '../../../reducers/authFormReducer';
 import { SignTabStyle } from '../../../styles/SignTabStyle';
 import { TextInputStyle } from '../../../styles/TextInput';
-import { SignUpRequest } from '../../../hooks/network/serverApi';
 import { useNavigation } from '@react-navigation/native';
 import { RootStackNavigationProp } from '../../../navigations/NavigationProps';
 import { PrimaryColor } from '../../../styles/colors/Primary';
+import { doRequest } from '../../../hooks/network/serverApi';
 
 export function SignUpInputs() {
   const navigation = useNavigation<RootStackNavigationProp>();
@@ -17,7 +17,10 @@ export function SignUpInputs() {
   const passwordRef = useRef<TextInput>(null);
   const passwordConfirmRef = useRef<TextInput>(null);
   const nickNameRef = useRef<TextInput>(null);
-  const phoneRef = useRef<TextInput>(null);
+  const phoneFirstRef = useRef<TextInput>(null);
+  const phoneSecondRef = useRef<TextInput>(null);
+  const phoneThirdRef = useRef<TextInput>(null);
+
 
   const focusPassWordInput = () => {
     passwordRef.current?.focus(); // 안전하게 접근
@@ -28,8 +31,18 @@ export function SignUpInputs() {
   const focusNickNameInput = () => {
     nickNameRef.current?.focus(); // 안전하게 접근
   };
-  const focusPhoneInput = () => {
-    phoneRef.current?.focus(); // 안전하게 접근
+  const focusPhoneFirstInput = () => {
+    phoneFirstRef.current?.focus(); // 안전하게 접근
+  };
+  const focusPhoneSecondInput = () => {
+    phoneSecondRef.current?.focus(); // 안전하게 접근
+  };
+  const focusPhoneThirdInput = () => {
+    phoneThirdRef.current?.focus(); // 안전하게 접근
+  };
+
+  const handleChangeText = (text: string) => {
+    return text.replace(/[^0-9]/g, '');
   };
 
   const SignUp = () => {
@@ -40,15 +53,15 @@ export function SignUpInputs() {
       });
     };
 
-    const onLoginFail = (result) => {
-      console.log("잘못된 이유: ", result);
+    const onLoginFail = (result: any) => {
+      console.log('잘못된 이유: ', result);
       Alert.alert('회원가입 실패');
     };
 
-    SignUpRequest('POST', '/api/members/user', {
+    doRequest('POST', '/api/members/user', {
       'email': state.email,
       'password': state.password,
-      'phoneNumber': state.phone,
+      'phoneNumber': state.phoneFirst + '-' + state.phoneSecond + '-' + state.phoneThird,
       'nickname': state.nickName,
     }, onLoginSuccess, onLoginFail);
   };
@@ -62,6 +75,7 @@ export function SignUpInputs() {
       onChangeText={(text) => dispatch({ type: 'SET_EMAIL', payload: text })}
       placeholder="이메일"
       onSubmitEditing={focusPassWordInput}
+      maxLength={20}
     />
     <TextInput
       ref={passwordRef}
@@ -71,6 +85,7 @@ export function SignUpInputs() {
       placeholder="비밀번호"
       onSubmitEditing={focusPWConfirmInput}
       secureTextEntry={true}
+      maxLength={20}
     />
     <TextInput
       ref={passwordConfirmRef}
@@ -78,20 +93,49 @@ export function SignUpInputs() {
       value={state.passwordConfirm}
       onChangeText={(text) => dispatch({ type: 'SET_PASSWORD_CONFIRM', payload: text })}
       placeholder="비밀번호 확인"
-      onSubmitEditing={focusPhoneInput}
+      onSubmitEditing={focusPhoneFirstInput}
       secureTextEntry={true}
+      maxLength={20}
     />
+    <View
+      style={{flexDirection: 'row', flex: 1}}
+    >
     <TextInput
-      ref={phoneRef}
-      style={TextInputStyle.TextInputLast}
-      value={state.phone}
-      onChangeText={(text) => dispatch({ type: 'SET_PHONE', payload: text })}
-      placeholder="휴대폰 번호"
-      onSubmitEditing={focusNickNameInput}
+      ref={phoneFirstRef}
+      style={TextInputStyle.TextPhoneInput}
+      value={state.phoneFirst}
+      onChangeText={(text) => dispatch({ type: 'SET_PHONE_FIRST', payload: handleChangeText(text) })}
+      placeholder="010"
+      onSubmitEditing={focusPhoneSecondInput}
+      maxLength={3}
+      keyboardType="number-pad"
     />
+    <Text>  </Text>
+    <TextInput
+      ref={phoneSecondRef}
+      style={TextInputStyle.TextPhoneInput}
+      value={state.phoneSecond}
+      onChangeText={(text) => dispatch({ type: 'SET_PHONE_SECOND', payload: handleChangeText(text) })}
+      placeholder="1234"
+      onSubmitEditing={focusPhoneThirdInput}
+      maxLength={4}
+      keyboardType="number-pad"
+    />
+    <Text>  </Text>
+    <TextInput
+      ref={phoneThirdRef}
+      style={TextInputStyle.TextPhoneInput}
+      value={state.phoneThird}
+      onChangeText={(text) => dispatch({ type: 'SET_PHONE_THIRD', payload: handleChangeText(text) })}
+      placeholder="5678"
+      onSubmitEditing={focusNickNameInput}
+      maxLength={4}
+      keyboardType="number-pad"
+    />
+    </View>
     <TextInput
       ref={nickNameRef}
-      style={TextInputStyle.TextInput}
+      style={TextInputStyle.TextInputLast}
       value={state.nickName}
       onChangeText={(text) => dispatch({ type: 'SET_NICKNAME', payload: text })}
       placeholder="닉네임"
