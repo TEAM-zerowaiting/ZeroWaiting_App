@@ -27,6 +27,7 @@
 		ED297162215061F000B7C4FE /* JavaScriptCore.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = JavaScriptCore.framework; path = System/Library/Frameworks/JavaScriptCore.framework; sourceTree = SDKROOT; };
 		FABFABAB3088E677C0EDCBF5 /* Pods-ZeroWaiting.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-ZeroWaiting.debug.xcconfig"; path = "Target Support Files/Pods-ZeroWaiting/Pods-ZeroWaiting.debug.xcconfig"; sourceTree = "<group>"; };
 		FE05E7B32FA3533D0018D167 /* GoogleService-Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = "GoogleService-Info.plist"; sourceTree = "<group>"; };
+		FEB241DB2FA4B02100985444 /* ZeroWaiting.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; name = ZeroWaiting.entitlements; path = ZeroWaiting/ZeroWaiting.entitlements; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -44,6 +45,7 @@
 		13B07FAE1A68108700A75B9A /* ZeroWaiting */ = {
 			isa = PBXGroup;
 			children = (
+				FEB241DB2FA4B02100985444 /* ZeroWaiting.entitlements */,
 				13B07FB51A68108700A75B9A /* Images.xcassets */,
 				761780EC2CA45674006654EE /* AppDelegate.swift */,
 				13B07FB61A68108700A75B9A /* Info.plist */,
@@ -277,6 +279,7 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CLANG_ENABLE_MODULES = YES;
+				CODE_SIGN_ENTITLEMENTS = ZeroWaiting/ZeroWaiting.entitlements;
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_TEAM = PN73MJ8XJ4;
 				ENABLE_BITCODE = NO;
@@ -307,6 +310,7 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CLANG_ENABLE_MODULES = YES;
+				CODE_SIGN_ENTITLEMENTS = ZeroWaiting/ZeroWaiting.entitlements;
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_TEAM = PN73MJ8XJ4;
 				INFOPLIST_FILE = ZeroWaiting/Info.plist;
