@@ -12,6 +12,7 @@ import MaterialIcons from 'react-native-vector-icons/MaterialIcons';
 import FontAwesome from 'react-native-vector-icons/FontAwesome';
 import { PrimaryColor } from '../../styles/colors/Primary';
 import messaging from '@react-native-firebase/messaging';
+import AsyncStorage from '@react-native-async-storage/async-storage';
 
 
 const Tab = createBottomTabNavigator<MainTabParamList>();
@@ -55,11 +56,12 @@ function MainTab() {
 
   const sendTokenToBackend = async (token: string) => {
     try {
+      const accessToken = await AsyncStorage.getItem('accessToken');
       await fetch('https://zero-test.kgt.pe.kr/api/notification/', {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
-        'Authorization': 'Bearer ' + localStorage.getItem('accessToken'),
+        'Authorization': 'Bearer ' + accessToken,
       },
         body: JSON.stringify({ fcmToken: token }),
       });
