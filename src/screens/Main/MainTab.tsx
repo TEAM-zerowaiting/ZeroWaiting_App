@@ -2,8 +2,6 @@
 import React, {useEffect} from 'react';
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import { MainTabParamList } from '../../navigations/types';
-import PostsScreen from './PostsScreen';
-import WritePostScreen from './WritePostScreen';
 import MyUsingDetailScreen from './MyUsingDetailScreen';
 import MyProfileStack from './MyProfileStack/MyProfileStack';
 import HomeStack from './Homestack/HomeStack';
@@ -12,7 +10,10 @@ import MaterialIcons from 'react-native-vector-icons/MaterialIcons';
 import FontAwesome from 'react-native-vector-icons/FontAwesome';
 import { PrimaryColor } from '../../styles/colors/Primary';
 import messaging from '@react-native-firebase/messaging';
-import AsyncStorage from '@react-native-async-storage/async-storage';
+import MapScreen from './MapScreen';
+import SearchScreen from '../others/search/SearchScreen';
+import { loadCredential } from '../../storages/auth';
+import { Platform } from 'react-native';
 
 
 const Tab = createBottomTabNavigator<MainTabParamList>();
@@ -29,6 +30,15 @@ function MainTab() {
 
         if (enabled) {
           console.log('알림 권한 획득 성공~ 상태: ', authStatus);
+
+          if (Platform.OS === 'ios') {
+            // 기기가 이미 등록되어 있는지 확인
+            const isRegisteredForRemoteMessages = messaging().isDeviceRegisteredForRemoteMessages;
+            if (!isRegisteredForRemoteMessages) {
+              // 등록되어 있지 않다면 등록 수행
+              await messaging().registerDeviceForRemoteMessages();
+            }
+          }
 
           const fcmToken = await messaging().getToken();
           console.log('발급된 FCM 토큰: ', fcmToken);
@@ -56,8 +66,8 @@ function MainTab() {
 
   const sendTokenToBackend = async (token: string) => {
     try {
-      const accessToken = await AsyncStorage.getItem('accessToken');
-      await fetch('https://zero-test.kgt.pe.kr/api/notification/', {
+      const accessToken = await loadCredential('access-token');
+      await fetch('https://zero-test.kgt.pe.kr/api/notification/approvement', {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
@@ -94,8 +104,8 @@ function MainTab() {
         }}
       />
       <Tab.Screen
-        name="Posts"
-        component={PostsScreen}
+        name="Search"
+        component={SearchScreen}
         options={{
         tabBarLabel: '검색',
         tabBarIcon: ({ color, size }) => (
@@ -103,10 +113,10 @@ function MainTab() {
         ),
       }}/>
       <Tab.Screen
-        name="WritePost"
-        component={WritePostScreen}
+        name="Map"
+        component={MapScreen}
         options={{
-        tabBarLabel: '게시물 등록',
+        tabBarLabel: '내 주변',
         tabBarIcon: ({ color, size }) => (
           <MaterialCommunityIcons name="plus-box-outline" color={color} size={size} />
         ),
