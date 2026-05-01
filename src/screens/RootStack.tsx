@@ -35,12 +35,12 @@ const Stack = createNativeStackNavigator<RootStackParamList>();
 
 function RootStack() {
 
-  const [intro_state, setIntroState] = useState(false);
-  const [sign_state, setSignState] = useState(false);
+  const [introState, setIntroState] = useState(false);
+  const [signState, setSignState] = useState(false);
   useEffect(() => {
     const checkIntro = async () => {
-      const intro_result = await isIntroPassed();
-      if (intro_result === true) {
+      const introResult = await isIntroPassed();
+      if (introResult === true) {
         setIntroState(true);
       }
     };
@@ -68,6 +68,7 @@ function RootStack() {
     const checkSign = async () => {
       const sessionToken = await loadCredential('access-token');
       const sessionExpiration = await loadCredential('access-expiration');
+      console.log(sessionToken, '+', sessionExpiration, '+', Date.now());
       if (sessionToken !== null && sessionExpiration !== null) {
         if (Date.now() < Number(sessionExpiration)) {
           setSignState(true);
@@ -80,7 +81,7 @@ function RootStack() {
 
     checkSign();
     checkIntro();
-  }, []);
+  }, [signState]);
 
   return (
     <Stack.Navigator
@@ -92,14 +93,14 @@ function RootStack() {
     >
 
     {
-      intro_state &&
+      introState &&
       <>
         <Stack.Screen name="Intro1" component={IntroScreen1} options={{ headerShown: false }} />
         <Stack.Screen name="Intro2" component={IntroScreen2} options={{ headerShown: false }} />
         <Stack.Screen name="Intro3" component={IntroScreen3} options={{ headerShown: false }} />
       </>
     }
-    {!sign_state
+    {!signState
     ? <Stack.Screen name="SignTab" component={SignTab} options={{ headerShown: false }} />
     :
     <>
