@@ -1,32 +1,34 @@
 import React, { useEffect, useState } from 'react';
 import { RootStackParamList } from '../navigations/types';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
-import MainTab from './Main/MainTab';
-import SignTab from './Sign/SignTab';
-import FollowTab from './Follow/FollowTab';
-import IntroScreen1 from './Intro/IntroScreen1';
-import IntroScreen2 from './Intro/IntroScreen2';
-import IntroScreen3 from './Intro/IntroScreen3';
-import WishListScreen from './Others/User/WishListScreen';
-import AlarmScreen from './Others/Alarm/AlarmScreen';
-import ProfileScreen from './Others/User/ProfileScreen';
-import SearchScreen from './Others/Search/SearchScreen';
-import PostScreen from './Others/User/PostScreen';
-import SelectScheduleInSearchScreen from './Others/Search/SelectScheduleInSearchScreen';
-import StoresScreen from './Others/Store/StoresScreen';
-import StoreScreen from './Others/Store/StoreScreen';
-import SelectScheduleInReservationScreen from './Others/Reserve/SelectScheduleInReservationScreen';
-import SelectMenuScreen from './Others/Reserve/SelectMenuScreen';
-import SelectMenuDetailScreen from './Others/Reserve/SelectMenuDetailScreen';
-import SelectTableOrTimeScreen from './Others/Reserve/SelectTableOrTimeScreen';
-import CartAndPaymentScreen from './Others/Reserve/CartAndPaymentScreen';
-import ReservationConfirmScreen from './Others/Reserve/ReservationConfirmScreen';
-import WriteReviewScreen from './Others/UsingAfter/WriteReviewScreen';
-import SeeRecieptScreen from './Others/UsingAfter/SeeRecieptScreen';
+import SignTab from './sign/SignTab';
+import FollowTab from './follow/FollowTab';
+import IntroScreen1 from './intro/IntroScreen1';
+import IntroScreen2 from './intro/IntroScreen2';
+import IntroScreen3 from './intro/IntroScreen3';
+import WishListScreen from './others/user/WishListScreen';
+import AlarmScreen from './others/alarm/AlarmScreen';
+import ProfileScreen from './others/user/ProfileScreen';
+import SearchScreen from './others/search/SearchScreen';
+import PostScreen from './others/user/PostScreen';
+import SelectScheduleInSearchScreen from './others/search/SelectScheduleInSearchScreen';
+import StoresScreen from './others/store/StoresScreen';
+import StoreScreen from './others/store/StoreScreen';
+import SelectScheduleInReservationScreen from './others/reserve/SelectScheduleInReservationScreen';
+import SelectMenuScreen from './others/reserve/SelectMenuScreen';
+import SelectMenuDetailScreen from './others/reserve/SelectMenuDetailScreen';
+import SelectTableOrTimeScreen from './others/reserve/SelectTableOrTimeScreen';
+import CartAndPaymentScreen from './others/reserve/CartAndPaymentScreen';
+import ReservationConfirmScreen from './others/reserve/ReservationConfirmScreen';
+import WriteReviewScreen from './others/usingAfter/WriteReviewScreen';
+import SeeRecieptScreen from './others/usingAfter/SeeRecieptScreen';
 import PaymentConfirmationScreen from './PaymentConfirmationScreen';
 import { isIntroPassed } from '../storages/asyncStorage';
-import { loadCredential } from '../storages/auth';
+import { loadCredential, resetCredential, saveCredential } from '../storages/auth';
 import { PrimaryColor } from '../styles/colors/Primary';
+import MainTab from './main/MainTab';
+import { getAccessTokenRequest } from '../hooks/network/serverApi';
+import { CredentialType } from '../type/CredentialType';
 
 
 const Stack = createNativeStackNavigator<RootStackParamList>();
@@ -43,10 +45,36 @@ function RootStack() {
       }
     };
 
+    const getAccessTokenSuccess = async (credentials: CredentialType) => {
+      try {
+        await saveCredential('access-token', credentials.accessToken);
+        await saveCredential('access-expiration', credentials.accessExpiration.toString());
+        await saveCredential('refresh-token', credentials.refreshToken);
+        await saveCredential('refresh-expiration', credentials.refreshExpiration.toString());
+      } catch (error) {
+        console.error(error);
+      }
+    };
+
+    const getAccessTokenFail = () => {
+      setSignState(false);
+      resetCredential('access-token');
+      resetCredential('access-expiration');
+      resetCredential('refresh-token');
+      resetCredential('refresh-expiration');
+      console.log('refresh-token 불러오기 실패');
+    };
+
     const checkSign = async () => {
-      const sign_result = await loadCredential('session_token');
-      if (sign_result !== null) {
-        setSignState(true);
+      const sessionToken = await loadCredential('access-token');
+      const sessionExpiration = await loadCredential('access-expiration');
+      if (sessionToken !== null && sessionExpiration !== null) {
+        if (Date.now() < Number(sessionExpiration)) {
+          setSignState(true);
+        } else {
+          // sessionToken 재발급
+          getAccessTokenRequest('GET', '/api/members/access-token', getAccessTokenSuccess, getAccessTokenFail);
+        }
       }
     };
 

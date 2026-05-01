@@ -1,17 +1,17 @@
 /* eslint-disable react-native/no-inline-styles */
 import React, { useReducer, useRef } from 'react';
 import { TextInput, View, Alert } from 'react-native';
-import { MainButton } from '../../Buttons/MainButton';
-import { TextButton } from '../../Buttons/TextButton';
+import { MainButton } from '../../buttons/MainButton';
+import { TextButton } from '../../buttons/TextButton';
 import { useNavigation } from '@react-navigation/native';
 import { RootStackNavigationProp } from '../../../navigations/NavigationProps';
 import { authFormReducer, initialAuthState } from '../../../reducers/authFormReducer';
 import { CredentialType } from '../../../type/CredentialType';
 import { saveCredential } from '../../../storages/auth';
-import { doRequest } from '../../../hooks/network/serverApi';
 import { SignTabStyle } from '../../../styles/SignTabStyle';
 import { TextInputStyle } from '../../../styles/TextInput';
 import { PrimaryColor } from '../../../styles/colors/Primary';
+import { signInRequest } from '../../../hooks/network/serverApi';
 
 export function SignInInputs() {
   const navigation = useNavigation<RootStackNavigationProp>();
@@ -23,23 +23,22 @@ export function SignInInputs() {
   };
 
   const doLogin = () => {
-    const onLoginSuccess = (credentials: CredentialType) => {
-      saveCredential('session-token', credentials.session_token);
-      saveCredential('refresh-token', credentials.refresh_token);
-      navigation.navigate('MainTab', {
-        screen: 'HomeStack',
-        params: {
-          screen: 'Home',
-          params: {},
-        },
-      });
+    const onLoginSuccess = async (credentials: CredentialType) => {
+      try {
+        await saveCredential('access-token', credentials.accessToken);
+        await saveCredential('access-expiration', credentials.accessExpiration.toString());
+        await saveCredential('refresh-token', credentials.refreshToken);
+        await saveCredential('refresh-expiration', credentials.refreshExpiration.toString());
+      } catch (error) {
+        console.error(error);
+      }
     };
 
     const onLoginFail = () => {
       Alert.alert('로그인 실패');
     };
 
-    doRequest('POST', '/api/members/auth/login/user', {
+    signInRequest('POST', '/api/members/auth/login/user', {
       'email': state.email,
       'password': state.password,
     }, onLoginSuccess, onLoginFail);
@@ -61,6 +60,7 @@ export function SignInInputs() {
           onChangeText={(text) => dispatch({ type: 'SET_EMAIL', payload: text })}
           placeholder="이메일"
           onSubmitEditing={focusPassWordInput}
+          keyboardType="email-address"
         />
         <TextInput
           ref={passwordRef}
