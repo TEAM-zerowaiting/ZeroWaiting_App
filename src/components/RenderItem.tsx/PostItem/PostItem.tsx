@@ -3,7 +3,7 @@
 // 시간이 최대한 적은 방향으로 가져와야 함.
 import React from 'react';
 import { Image, Text, View } from 'react-native';
-import { TextButton } from '../../Buttons/TextButton';
+import { TextButton } from '../../buttons/TextButton';
 import Ionicons from 'react-native-vector-icons/Ionicons';
 import FontAwesome from 'react-native-vector-icons/FontAwesome';
 import { PostItemProps } from './PostItemProps';

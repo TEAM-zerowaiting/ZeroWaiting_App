@@ -3,7 +3,7 @@ import { NativeStackNavigationProp, NativeStackScreenProps } from '@react-naviga
 import { Dimensions, Image, ImageSourcePropType, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { MyProfileStackParamList } from '../../../navigations/types';
 import { Gray } from '../../../styles/colors/Primary';
-import { TopButtons } from '../../../components/Buttons/TopButtons';
+import { TopButtons } from '../../../components/buttons/TopButtons';
 import { useNavigation } from '@react-navigation/native';
 import { SafeAreaViewStyles } from '../../../styles/SafeAreaView';
 

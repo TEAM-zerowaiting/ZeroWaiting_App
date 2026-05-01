@@ -1,7 +1,7 @@
 import React from 'react';
 import { NativeStackScreenProps } from '@react-navigation/native-stack';
 import { MainTabParamList } from '../../navigations/types';
-import { SafeAreaHeaderView } from '../../components/Headers/SafeAreaHeaderView';
+import { SafeAreaHeaderView } from '../../components/headers/SafeAreaHeaderView';
 
 
 type MyUsingDetailProps = NativeStackScreenProps<MainTabParamList, 'MyUsingDetail'>;

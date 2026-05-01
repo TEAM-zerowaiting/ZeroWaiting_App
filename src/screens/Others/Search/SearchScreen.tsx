@@ -4,12 +4,12 @@ import { RouteProp, useRoute } from '@react-navigation/native';
 import { RootStackParamList } from '../../../navigations/types';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { SafeAreaViewStyles } from '../../../styles/SafeAreaView';
-import { SearchButton } from '../../../components/Headers/SearchButton';
-import { TopButtons } from '../../../components/Buttons/TopButtons';
+import { SearchButton } from '../../../components/headers/SearchButton';
+import { TopButtons } from '../../../components/buttons/TopButtons';
 import { Gray, PrimaryColor } from '../../../styles/colors/Primary';
 import MaterialIcons from 'react-native-vector-icons/MaterialIcons';
 import { ScrollView } from 'react-native-gesture-handler';
-import { IconButton } from '../../../components/Buttons/IconButton';
+import { IconButton } from '../../../components/buttons/IconButton';
 
 type SearchScreenRouteProp = RouteProp<RootStackParamList, 'Search'>;
 

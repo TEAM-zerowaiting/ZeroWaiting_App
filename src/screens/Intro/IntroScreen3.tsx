@@ -1,8 +1,8 @@
 /* eslint-disable react-native/no-inline-styles */
 import React from 'react';
 import { Text, View } from 'react-native';
-import { TopButtons } from '../../components/Buttons/TopButtons';
-import { MainButton } from '../../components/Buttons/MainButton';
+import { TopButtons } from '../../components/buttons/TopButtons';
+import { MainButton } from '../../components/buttons/MainButton';
 import { useNavigation } from '@react-navigation/native';
 import { RootStackNavigationProp } from '../../navigations/NavigationProps';
 import { SafeAreaView } from 'react-native-safe-area-context';

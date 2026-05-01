@@ -1,8 +1,8 @@
 import React from 'react';
 import { View } from 'react-native';
 import { PrimaryColor } from '../../../styles/colors/Primary';
-import { MainButton } from '../../Buttons/MainButton';
-import { TextButton } from '../../Buttons/TextButton';
+import { MainButton } from '../../buttons/MainButton';
+import { TextButton } from '../../buttons/TextButton';
 import { SignTabStyle } from '../../../styles/SignTabStyle';
 import { useNavigation } from '@react-navigation/native';
 import { RootStackNavigationProp } from '../../../navigations/NavigationProps';

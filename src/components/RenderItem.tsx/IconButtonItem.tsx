@@ -1,5 +1,5 @@
 import React from 'react';
-import { IconButton } from '../Buttons/IconButton';
+import { IconButton } from '../buttons/IconButton';
 
 interface itemData {
   index: number,

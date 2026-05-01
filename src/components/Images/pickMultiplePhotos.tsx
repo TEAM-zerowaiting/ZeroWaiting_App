@@ -1,6 +1,6 @@
 import { launchImageLibrary, ImageLibraryOptions, Asset } from 'react-native-image-picker';
 
-export const pickMultiplePhotos = async (selectionLimit = 0): Promise<string[]> => {
+export const PickMultiplePhotos = async (selectionLimit = 0): Promise<string[]> => {
   return new Promise((resolve, reject) => {
     const options: ImageLibraryOptions = {
       mediaType: 'photo',

@@ -1,9 +1,9 @@
 /* eslint-disable react-native/no-inline-styles */
 import React, { useState } from 'react';
 import { FlatList, Text, View } from 'react-native';
-import { TextButton } from '../../Buttons/TextButton';
+import { TextButton } from '../../buttons/TextButton';
 import MaterialIcons from 'react-native-vector-icons/MaterialIcons';
-import { StoreItem } from '../../RenderItem.tsx/StoreItem/StoreItem';
+import { StoreItem } from '../../renderItem.tsx/storeItem/StoreItem';
 import { PrimaryColor } from '../../../styles/colors/Primary';
 import MultiSlider from '@ptomasroos/react-native-multi-slider';
 

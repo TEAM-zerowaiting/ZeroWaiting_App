@@ -2,9 +2,9 @@
 import React, { useReducer } from 'react';
 import { TextInput, View } from 'react-native';
 import { PrimaryColor } from '../../../styles/colors/Primary';
-import { MainButton } from '../../Buttons/MainButton';
+import { MainButton } from '../../buttons/MainButton';
 import { SignTabStyle } from '../../../styles/SignTabStyle';
-import { TitleSubtitleSection } from '../../Sections/TitleSubtitleSection';
+import { TitleSubtitleSection } from '../../sections/TitleSubtitleSection';
 import { TextInputStyle } from '../../../styles/TextInput';
 import { authFormReducer, initialAuthState } from '../../../reducers/authFormReducer';
 import { Text } from 'react-native-gesture-handler';

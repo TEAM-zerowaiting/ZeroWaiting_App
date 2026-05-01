@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { ScrollView, Image, View, Dimensions } from 'react-native';
-import { pickMultiplePhotos } from './pickMultiplePhotos';
-import { IconButton } from '../Buttons/IconButton';
+import { IconButton } from '../buttons/IconButton';
+import { PickMultiplePhotos } from './pickMultiplePhotos';
 
 const screenWidth = Dimensions.get('window').width;
 const width = (screenWidth - 16 * 2 - 20 * 5) / 3;
@@ -19,7 +19,7 @@ export default function MultiImagePicker({
 
   const selectPhotos = async () => {
     try {
-      const uris = await pickMultiplePhotos(maxImages);
+      const uris = await PickMultiplePhotos(maxImages);
       setPhotoUris(uris);
       if (onImagesSelected) {
         onImagesSelected(uris); // 부모로 전달

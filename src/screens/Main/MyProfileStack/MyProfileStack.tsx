@@ -7,7 +7,7 @@ import IdentifyBusinessScreen from './IdentifyBusinessScreen';
 import InputInformationOfShopScreen from './InputInformationOfShopScreen';
 import OptionStack from './options/OptionStack';
 import InputMenuScreen from './InputMenuScreen';
-import { SafeAreaHeaderView } from '../../../components/Headers/SafeAreaHeaderView';
+import { SafeAreaHeaderView } from '../../../components/headers/SafeAreaHeaderView';
 
 const Stack = createNativeStackNavigator<MyProfileStackParamList>();
 

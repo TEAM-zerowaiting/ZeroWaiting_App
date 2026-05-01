@@ -2,10 +2,10 @@ import React from 'react';
 import { NativeStackScreenProps } from '@react-navigation/native-stack';
 import { ScrollView } from 'react-native';
 import { HomeStackParamList } from '../../../navigations/types';
-import { TopButtons } from '../../../components/Buttons/TopButtons';
-import { CategoryButton } from '../../../components/HomeStack/CategoryButton/CategoryButton';
+import { TopButtons } from '../../../components/buttons/TopButtons';
+import { CategoryButton } from '../../../components/homeStack/categoryButton/CategoryButton';
 import { PrimaryColor } from '../../../styles/colors/Primary';
-import { SafeAreaHeaderView } from '../../../components/Headers/SafeAreaHeaderView';
+import { SafeAreaHeaderView } from '../../../components/headers/SafeAreaHeaderView';
 
 type AllCategoryProps = NativeStackScreenProps<HomeStackParamList, 'AllCategory'>;
 

@@ -7,8 +7,8 @@ import { TextInputStyle } from '../../../styles/TextInput';
 import { SafeAreaViewStyles } from '../../../styles/SafeAreaView';
 import { PrimaryColor } from '../../../styles/colors/Primary';
 import { Asset, launchCamera, launchImageLibrary } from 'react-native-image-picker';
-import { MainButton } from '../../../components/Buttons/MainButton';
-import { TopButtons } from '../../../components/Buttons/TopButtons';
+import { MainButton } from '../../../components/buttons/MainButton';
+import { TopButtons } from '../../../components/buttons/TopButtons';
 import { useNavigation } from '@react-navigation/native';
 
 type IdentifyBusinessProps = NativeStackScreenProps<MyProfileStackParamList, 'IdentifyBusiness'>;

@@ -2,9 +2,9 @@
 // Post들을 FlatList로 row 방향으로 나열해야 함.
 import React, { useState } from 'react';
 import { FlatList, Text, View } from 'react-native';
-import { TextButton } from '../../Buttons/TextButton';
+import { TextButton } from '../../buttons/TextButton';
 import MaterialIcons from 'react-native-vector-icons/MaterialIcons';
-import { PostItem } from '../../RenderItem/PostItem/PostItem';
+import { PostItem } from '../../renderItem/postItem/PostItem';
 import { PrimaryColor } from '../../../styles/colors/Primary';
 
 

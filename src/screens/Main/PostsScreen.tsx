@@ -1,12 +1,12 @@
 import React, { useState } from 'react';
 import { NativeStackScreenProps } from '@react-navigation/native-stack';
 import { MainTabParamList } from '../../navigations/types';
-import { SafeAreaHeaderView } from '../../components/Headers/SafeAreaHeaderView';
+import { SafeAreaHeaderView } from '../../components/headers/SafeAreaHeaderView';
 import { useNavigation } from '@react-navigation/native';
 import { PostSummary } from '../../type/PostType';
 import { ActivityIndicator, Dimensions, FlatList, Image, StyleSheet, TouchableOpacity, View } from 'react-native';
 import { RootStackNavigationProp } from '../../navigations/NavigationProps';
-import { SearchButton } from '../../components/Headers/SearchButton';
+import { SearchButton } from '../../components/headers/SearchButton';
 import { PrimaryColor } from '../../styles/colors/Primary';
 
 

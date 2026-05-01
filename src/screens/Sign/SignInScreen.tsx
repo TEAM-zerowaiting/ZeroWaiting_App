@@ -2,8 +2,8 @@ import React from 'react';
 import { NativeStackScreenProps } from '@react-navigation/native-stack';
 import { ScrollView } from 'react-native';
 import { SignTabParamList } from '../../navigations/types';
-import { SignInInputs } from '../../components/Sign/SignIn/SignInInputs';
-import { SignInButtons } from '../../components/Sign/SignIn/SignInButtons';
+import { SignInInputs } from '../../components/sign/signIn/SignInInputs';
+import { SignInButtons } from '../../components/sign/signIn/SignInButtons';
 
 type Props = NativeStackScreenProps<SignTabParamList, 'SignIn'>;
 

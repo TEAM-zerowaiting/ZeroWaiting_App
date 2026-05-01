@@ -2,7 +2,7 @@ import React from 'react';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import { HomeStackParamList } from '../../../navigations/types';
 import HomeScreen from './HomeScreen';
-import MapScreen from './MapScreen';
+import MapScreen from '../MapScreen';
 import AllCategoryScreen from './AllCategoryScreen';
 
 const Stack = createNativeStackNavigator<HomeStackParamList>();
