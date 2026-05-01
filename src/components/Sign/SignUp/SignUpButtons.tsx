@@ -34,7 +34,7 @@ export function SignUpButtons() {
           titleColor: PrimaryColor.WHITE,
         }}
       />
-      <MainButton
+      {/* <MainButton
         title="애플로 시작하기"
         style={SignTabStyle.appleButton}
         textStyle={{
@@ -47,7 +47,7 @@ export function SignUpButtons() {
         textStyle={{
           titleColor: PrimaryColor.BLACK,
         }}
-      />
+      /> */}
       <TextButton
         title="계정이 있나요?"
         style={SignTabStyle.navigateToSignTextButton}
