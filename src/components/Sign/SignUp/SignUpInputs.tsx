@@ -1,7 +1,7 @@
 /* eslint-disable react-native/no-inline-styles */
 import React, { useReducer, useRef } from 'react';
 import { Alert, Text, TextInput, View } from 'react-native';
-import { MainButton } from '../../Buttons/MainButton';
+import { MainButton } from '../../buttons/MainButton';
 import { authFormReducer, initialAuthState } from '../../../reducers/authFormReducer';
 import { SignTabStyle } from '../../../styles/SignTabStyle';
 import { TextInputStyle } from '../../../styles/TextInput';
@@ -76,6 +76,7 @@ export function SignUpInputs() {
       placeholder="이메일"
       onSubmitEditing={focusPassWordInput}
       maxLength={20}
+      keyboardType="email-address"
     />
     <TextInput
       ref={passwordRef}
