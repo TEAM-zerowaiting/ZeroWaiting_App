@@ -41,7 +41,7 @@ export function SignInInputs() {
 
     doRequest('POST', '/api/members/auth/login/user', {
       'email': state.email,
-      'pw': state.password,
+      'password': state.password,
     }, onLoginSuccess, onLoginFail);
   };
 
