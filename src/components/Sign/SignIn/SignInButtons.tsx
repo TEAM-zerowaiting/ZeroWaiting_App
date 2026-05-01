@@ -6,6 +6,8 @@ import { TextButton } from '../../buttons/TextButton';
 import { SignTabStyle } from '../../../styles/SignTabStyle';
 import { useNavigation } from '@react-navigation/native';
 import { RootStackNavigationProp } from '../../../navigations/NavigationProps';
+import { login } from '@react-native-seoul/kakao-login';
+import { saveCredential } from '../../../storages/auth';
 
 export function SignInButtons() {
   const navigation = useNavigation<RootStackNavigationProp>();
@@ -13,8 +15,41 @@ export function SignInButtons() {
     navigation.navigate('SignTab', {screen: 'SignUp'});
   };
 
-  const Login = () => {
-    // 로그인 기능
+  const onLoginSuccess = (data: Object) => {
+    
+  }
+
+  const handleKakaoLogin = async () => {
+    try {
+      const token = await login();
+
+      await saveCredential('access-token', token.accessToken);
+      await saveCredential('access-expiration', token.accessTokenExpiresAt.toDateString());
+      await saveCredential('refresh-token', token.refreshToken);
+      await saveCredential('refresh-expiration', token.refreshTokenExpiresAt.toDateString());
+      const response = await fetch('https://zero-test.kgt.pe.kr/api/oauth/kakao', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          accessToken: token.accessToken,
+          accessTokenExpiresAt: token.accessTokenExpiresAt,
+          refreshToken: token.refreshToken,
+          refreshTokenExpiresAt: token.refreshTokenExpiresAt,
+        }),
+      });
+
+      const data = await response.json();
+
+      if (response.ok) {
+        await onLoginSuccess(data); // zustand에 id, provider 저장하는 로직 필요
+      } else {
+        console.error('백엔드 카카오 로그인 처리 실패:', data);
+      }
+    } catch (error) {
+      console.error('카카오 로그인 중 에러 발생:', error);
+    }
   };
 
   return (
@@ -25,7 +60,7 @@ export function SignInButtons() {
           textStyle={{
             titleColor: PrimaryColor.BLACK,
           }}
-          onPress={Login}
+          onPress={handleKakaoLogin}
         />
         <MainButton
           title="네이버로 로그인"
@@ -33,9 +68,9 @@ export function SignInButtons() {
           textStyle={{
             titleColor: PrimaryColor.WHITE,
           }}
-          onPress={Login}
+          onPress={handleKakaoLogin}
         />
-        <MainButton
+        {/* <MainButton
           title="애플로 로그인"
           style={SignTabStyle.appleButton}
           textStyle={{
@@ -50,7 +85,7 @@ export function SignInButtons() {
             titleColor: PrimaryColor.BLACK,
           }}
           onPress={Login}
-        />
+        /> */}
         <TextButton
           title="계정이 없나요?"
           style={SignTabStyle.navigateToSignTextButton}
