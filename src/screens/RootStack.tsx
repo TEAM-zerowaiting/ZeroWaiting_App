@@ -100,7 +100,7 @@ function RootStack() {
         <Stack.Screen name="Intro3" component={IntroScreen3} options={{ headerShown: false }} />
       </>
     }
-    {!signState
+    {signState
     ? <Stack.Screen name="SignTab" component={SignTab} options={{ headerShown: false }} />
     :
     <>
