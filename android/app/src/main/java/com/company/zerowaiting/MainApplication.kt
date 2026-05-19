@@ -1,4 +1,4 @@
-package com.zerowaiting
+package com.company.zerowaiting
 
 import android.app.Application
 import com.facebook.react.PackageList
