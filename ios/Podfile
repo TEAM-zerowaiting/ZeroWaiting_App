@@ -1,35 +1,48 @@
-# Resolve react_native_pods.rb with node to allow for hoisting
+ENV['RCT_NEW_ARCH_ENABLED'] = '1'
 require Pod::Executable.execute_command('node', ['-p',
-  'require.resolve(
+'require.resolve(
     "react-native/scripts/react_native_pods.rb",
     {paths: [process.argv[1]]},
   )', __dir__]).strip
 
+# react-native-permissions 설정 추가
+require_relative '../node_modules/react-native-permissions/scripts/setup'
+
 platform :ios, min_ios_version_supported
 prepare_react_native_project!
 
-# 💡 함정(if문)을 제거하고, Firebase를 위해 무조건 정적 링크를 사용하도록 강제 고정합니다.
+# 사용할 권한 목록 선언 (필요한 것만 남기세요)
+setup_permissions([
+  'LocationWhenInUse',
+  'LocationAlways',
+  'Camera',
+  'PhotoLibrary',
+  # 'Notifications',
+  # 'Microphone',
+])
+
+$RNFirebaseAsStaticFramework = true
 use_frameworks! :linkage => :static
 
 target 'ZeroWaiting' do
-  use_modular_headers!
   config = use_native_modules!
-
   use_react_native!(
     :path => config[:reactNativePath],
-    # An absolute path to your application root.
-    :app_path => "#{Pod::Config.instance.installation_root}/.."
+    :app_path => "#{Pod::Config.instance.installation_root}/..",
+    :hermes_enabled => true,
+    :new_arch_enabled => true
   )
 
-  pod 'RNVectorIcons', :path => '../node_modules/react-native-vector-icons'
-
   post_install do |installer|
-    # https://github.com/facebook/react-native/blob/main/packages/react-native/scripts/react_native_pods.rb#L197-L202
     react_native_post_install(
       installer,
       config[:reactNativePath],
       :mac_catalyst_enabled => false,
-      # :ccache_enabled => true
     )
+    installer.pods_project.targets.each do |target|
+      target.build_configurations.each do |config|
+        config.build_settings['CLANG_ALLOW_NON_MODULAR_INCLUDES_IN_FRAMEWORK_MODULES'] = 'YES'
+      end
+    end
   end
 end
