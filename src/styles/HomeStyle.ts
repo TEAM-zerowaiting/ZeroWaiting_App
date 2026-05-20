@@ -11,11 +11,11 @@ export const HomeStyle = StyleSheet.create({
   container: {
     // 세로 간격 evenly
     borderRadius: 20,
-    width: '100%',
     height: CategorViewheight,
     backgroundColor: PrimaryColor.WHITE,
     flex: 1,
     justifyContent: 'space-evenly',
+    margin: 12,
   },
   row: {
     // 가로 간격 evenly

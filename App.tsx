@@ -3,7 +3,7 @@ import { NavigationContainer } from '@react-navigation/native';
 import RootStack from './src/screens/RootStack';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
-import { checkAndClearLegacyData } from './src/hooks/util/checkAndClearLegacyData';
+import { checkAndClearLegacyData } from './src/hooks/util/utils';
 
 function App() {
   useEffect(() => {

@@ -3,17 +3,19 @@ import React, {useEffect} from 'react';
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import { MainTabParamList } from '../../navigations/types';
 import MyUsingDetailScreen from './MyUsingDetailScreen';
-import MyProfileStack from './MyProfileStack/MyProfileStack';
 import HomeStack from './Homestack/HomeStack';
 import MaterialCommunityIcons from 'react-native-vector-icons/MaterialCommunityIcons';
 import MaterialIcons from 'react-native-vector-icons/MaterialIcons';
 import FontAwesome from 'react-native-vector-icons/FontAwesome';
 import { PrimaryColor } from '../../styles/colors/Primary';
-import messaging from '@react-native-firebase/messaging';
 import MapScreen from './MapScreen';
 import SearchScreen from '../others/search/SearchScreen';
 import { loadCredential } from '../../storages/auth';
 import { Platform } from 'react-native';
+import messaging from '@react-native-firebase/messaging';
+import { getApp } from '@react-native-firebase/app';
+import { getMessaging, onTokenRefresh } from '@react-native-firebase/messaging';
+import MyProfileScreen from './MyProfileScreen';
 
 
 const Tab = createBottomTabNavigator<MainTabParamList>();
@@ -54,7 +56,7 @@ function MainTab() {
 
     requestPermissionAndGetToken();
 
-    const unsubscribeTokenRefresh = messaging().onTokenRefresh(newToken => {
+    const unsubscribeTokenRefresh = onTokenRefresh(getMessaging(getApp()), newToken => {
       console.log('FCM 토큰이 갱신되었습니다: ', newToken);
       sendTokenToBackend(newToken);
     });
@@ -118,7 +120,7 @@ function MainTab() {
         options={{
         tabBarLabel: '내 주변',
         tabBarIcon: ({ color, size }) => (
-          <MaterialCommunityIcons name="plus-box-outline" color={color} size={size} />
+          <MaterialCommunityIcons name="map-marker" color={color} size={size} />
         ),
       }}/>
       <Tab.Screen
@@ -131,8 +133,8 @@ function MainTab() {
           ),
         }}/>
       <Tab.Screen
-        name="MyProfileStack"
-        component={MyProfileStack}
+        name="MyProfile"
+        component={MyProfileScreen}
         options={{
           tabBarLabel: '프로필',
           tabBarIcon: ({ color, size }) => (
