@@ -9,23 +9,23 @@
 /* Begin PBXBuildFile section */
 		13B07FBF1A68108700A75B9A /* Images.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 13B07FB51A68108700A75B9A /* Images.xcassets */; };
 		37ED12DEB5A427C1A9A4353C /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 13B07FB81A68108700A75B9A /* PrivacyInfo.xcprivacy */; };
-		3F897141550619D8D8E41DE0 /* Pods_ZeroWaiting.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 122D9F96B9DB94D2923031D6 /* Pods_ZeroWaiting.framework */; };
 		761780ED2CA45674006654EE /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 761780EC2CA45674006654EE /* AppDelegate.swift */; };
 		81AB9BB82411601600AC10FF /* LaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 81AB9BB72411601600AC10FF /* LaunchScreen.storyboard */; };
+		F1FAA5FA5A6B81F01BC5788F /* Pods_ZeroWaiting.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 959AA10E9DFBF29006C8B98F /* Pods_ZeroWaiting.framework */; };
 		FE05E7B42FA3533D0018D167 /* GoogleService-Info.plist in Resources */ = {isa = PBXBuildFile; fileRef = FE05E7B32FA3533D0018D167 /* GoogleService-Info.plist */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
-		122D9F96B9DB94D2923031D6 /* Pods_ZeroWaiting.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_ZeroWaiting.framework; sourceTree = BUILT_PRODUCTS_DIR; };
 		13B07F961A680F5B00A75B9A /* ZeroWaiting.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = ZeroWaiting.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		13B07FB51A68108700A75B9A /* Images.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; name = Images.xcassets; path = ZeroWaiting/Images.xcassets; sourceTree = "<group>"; };
 		13B07FB61A68108700A75B9A /* Info.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; name = Info.plist; path = ZeroWaiting/Info.plist; sourceTree = "<group>"; };
 		13B07FB81A68108700A75B9A /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; name = PrivacyInfo.xcprivacy; path = ZeroWaiting/PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
+		5DD9FFFA153AC0771A1BD43B /* Pods-ZeroWaiting.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-ZeroWaiting.release.xcconfig"; path = "Target Support Files/Pods-ZeroWaiting/Pods-ZeroWaiting.release.xcconfig"; sourceTree = "<group>"; };
 		761780EC2CA45674006654EE /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = AppDelegate.swift; path = ZeroWaiting/AppDelegate.swift; sourceTree = "<group>"; };
+		7FAED8BBB334CD2A666281EB /* Pods-ZeroWaiting.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-ZeroWaiting.debug.xcconfig"; path = "Target Support Files/Pods-ZeroWaiting/Pods-ZeroWaiting.debug.xcconfig"; sourceTree = "<group>"; };
 		81AB9BB72411601600AC10FF /* LaunchScreen.storyboard */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.storyboard; name = LaunchScreen.storyboard; path = ZeroWaiting/LaunchScreen.storyboard; sourceTree = "<group>"; };
-		9B599409AE8FEFA06CFB6B8D /* Pods-ZeroWaiting.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-ZeroWaiting.release.xcconfig"; path = "Target Support Files/Pods-ZeroWaiting/Pods-ZeroWaiting.release.xcconfig"; sourceTree = "<group>"; };
+		959AA10E9DFBF29006C8B98F /* Pods_ZeroWaiting.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_ZeroWaiting.framework; sourceTree = BUILT_PRODUCTS_DIR; };
 		ED297162215061F000B7C4FE /* JavaScriptCore.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = JavaScriptCore.framework; path = System/Library/Frameworks/JavaScriptCore.framework; sourceTree = SDKROOT; };
-		FABFABAB3088E677C0EDCBF5 /* Pods-ZeroWaiting.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-ZeroWaiting.debug.xcconfig"; path = "Target Support Files/Pods-ZeroWaiting/Pods-ZeroWaiting.debug.xcconfig"; sourceTree = "<group>"; };
 		FE05E7B32FA3533D0018D167 /* GoogleService-Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = "GoogleService-Info.plist"; sourceTree = "<group>"; };
 		FEB241DB2FA4B02100985444 /* ZeroWaiting.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; name = ZeroWaiting.entitlements; path = ZeroWaiting/ZeroWaiting.entitlements; sourceTree = "<group>"; };
 /* End PBXFileReference section */
@@ -35,7 +35,7 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				3F897141550619D8D8E41DE0 /* Pods_ZeroWaiting.framework in Frameworks */,
+				F1FAA5FA5A6B81F01BC5788F /* Pods_ZeroWaiting.framework in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -60,7 +60,7 @@
 			isa = PBXGroup;
 			children = (
 				ED297162215061F000B7C4FE /* JavaScriptCore.framework */,
-				122D9F96B9DB94D2923031D6 /* Pods_ZeroWaiting.framework */,
+				959AA10E9DFBF29006C8B98F /* Pods_ZeroWaiting.framework */,
 			);
 			name = Frameworks;
 			sourceTree = "<group>";
@@ -97,8 +97,8 @@
 		BBD78D7AC51CEA395F1C20DB /* Pods */ = {
 			isa = PBXGroup;
 			children = (
-				FABFABAB3088E677C0EDCBF5 /* Pods-ZeroWaiting.debug.xcconfig */,
-				9B599409AE8FEFA06CFB6B8D /* Pods-ZeroWaiting.release.xcconfig */,
+				7FAED8BBB334CD2A666281EB /* Pods-ZeroWaiting.debug.xcconfig */,
+				5DD9FFFA153AC0771A1BD43B /* Pods-ZeroWaiting.release.xcconfig */,
 			);
 			path = Pods;
 			sourceTree = "<group>";
@@ -110,14 +110,14 @@
 			isa = PBXNativeTarget;
 			buildConfigurationList = 13B07F931A680F5B00A75B9A /* Build configuration list for PBXNativeTarget "ZeroWaiting" */;
 			buildPhases = (
-				7374C78702ABCD2A0B74E486 /* [CP] Check Pods Manifest.lock */,
+				831122CB71ECA16BD3211442 /* [CP] Check Pods Manifest.lock */,
 				13B07F871A680F5B00A75B9A /* Sources */,
 				13B07F8C1A680F5B00A75B9A /* Frameworks */,
 				13B07F8E1A680F5B00A75B9A /* Resources */,
 				00DD1BFF1BD5951E006B06BC /* Bundle React Native code and images */,
-				454EC7945777227278827920 /* [CP] Embed Pods Frameworks */,
-				2D5C39D13145B369E5050380 /* [CP] Copy Pods Resources */,
-				C2C07B538D090F682B6E2524 /* [CP-User] [RNFB] Core Configuration */,
+				26B6E2A7C3020260B982D842 /* [CP] Embed Pods Frameworks */,
+				31908A6671C10613A380E2F3 /* [CP] Copy Pods Resources */,
+				9852BB3430755D46B63095F8 /* [CP-User] [RNFB] Core Configuration */,
 			);
 			buildRules = (
 			);
@@ -190,24 +190,7 @@
 			shellPath = /bin/sh;
 			shellScript = "set -e\n\nWITH_ENVIRONMENT=\"$REACT_NATIVE_PATH/scripts/xcode/with-environment.sh\"\nREACT_NATIVE_XCODE=\"$REACT_NATIVE_PATH/scripts/react-native-xcode.sh\"\n\n/bin/sh -c \"$WITH_ENVIRONMENT $REACT_NATIVE_XCODE\"\n";
 		};
-		2D5C39D13145B369E5050380 /* [CP] Copy Pods Resources */ = {
-			isa = PBXShellScriptBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-			);
-			inputFileListPaths = (
-				"${PODS_ROOT}/Target Support Files/Pods-ZeroWaiting/Pods-ZeroWaiting-resources-${CONFIGURATION}-input-files.xcfilelist",
-			);
-			name = "[CP] Copy Pods Resources";
-			outputFileListPaths = (
-				"${PODS_ROOT}/Target Support Files/Pods-ZeroWaiting/Pods-ZeroWaiting-resources-${CONFIGURATION}-output-files.xcfilelist",
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-			shellPath = /bin/sh;
-			shellScript = "\"${PODS_ROOT}/Target Support Files/Pods-ZeroWaiting/Pods-ZeroWaiting-resources.sh\"\n";
-			showEnvVarsInLog = 0;
-		};
-		454EC7945777227278827920 /* [CP] Embed Pods Frameworks */ = {
+		26B6E2A7C3020260B982D842 /* [CP] Embed Pods Frameworks */ = {
 			isa = PBXShellScriptBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -224,7 +207,24 @@
 			shellScript = "\"${PODS_ROOT}/Target Support Files/Pods-ZeroWaiting/Pods-ZeroWaiting-frameworks.sh\"\n";
 			showEnvVarsInLog = 0;
 		};
-		7374C78702ABCD2A0B74E486 /* [CP] Check Pods Manifest.lock */ = {
+		31908A6671C10613A380E2F3 /* [CP] Copy Pods Resources */ = {
+			isa = PBXShellScriptBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+				"${PODS_ROOT}/Target Support Files/Pods-ZeroWaiting/Pods-ZeroWaiting-resources-${CONFIGURATION}-input-files.xcfilelist",
+			);
+			name = "[CP] Copy Pods Resources";
+			outputFileListPaths = (
+				"${PODS_ROOT}/Target Support Files/Pods-ZeroWaiting/Pods-ZeroWaiting-resources-${CONFIGURATION}-output-files.xcfilelist",
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "\"${PODS_ROOT}/Target Support Files/Pods-ZeroWaiting/Pods-ZeroWaiting-resources.sh\"\n";
+			showEnvVarsInLog = 0;
+		};
+		831122CB71ECA16BD3211442 /* [CP] Check Pods Manifest.lock */ = {
 			isa = PBXShellScriptBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -246,7 +246,7 @@
 			shellScript = "diff \"${PODS_PODFILE_DIR_PATH}/Podfile.lock\" \"${PODS_ROOT}/Manifest.lock\" > /dev/null\nif [ $? != 0 ] ; then\n    # print error to STDERR\n    echo \"error: The sandbox is not in sync with the Podfile.lock. Run 'pod install' or update your CocoaPods installation.\" >&2\n    exit 1\nfi\n# This output is used by Xcode 'outputs' to avoid re-running this script phase.\necho \"SUCCESS\" > \"${SCRIPT_OUTPUT_FILE_0}\"\n";
 			showEnvVarsInLog = 0;
 		};
-		C2C07B538D090F682B6E2524 /* [CP-User] [RNFB] Core Configuration */ = {
+		9852BB3430755D46B63095F8 /* [CP-User] [RNFB] Core Configuration */ = {
 			isa = PBXShellScriptBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -275,13 +275,13 @@
 /* Begin XCBuildConfiguration section */
 		13B07F941A680F5B00A75B9A /* Debug */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = FABFABAB3088E677C0EDCBF5 /* Pods-ZeroWaiting.debug.xcconfig */;
+			baseConfigurationReference = 7FAED8BBB334CD2A666281EB /* Pods-ZeroWaiting.debug.xcconfig */;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CLANG_ENABLE_MODULES = YES;
 				CODE_SIGN_ENTITLEMENTS = ZeroWaiting/ZeroWaiting.entitlements;
 				CURRENT_PROJECT_VERSION = 1;
-				DEVELOPMENT_TEAM = PN73MJ8XJ4;
+				DEVELOPMENT_TEAM = 39LY95WFJ2;
 				ENABLE_BITCODE = NO;
 				INFOPLIST_FILE = ZeroWaiting/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = ZeroWaiting;
@@ -296,7 +296,7 @@
 					"-ObjC",
 					"-lc++",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = com.company.zerowaiting;
+				PRODUCT_BUNDLE_IDENTIFIER = com.sunghyun.zerowaiting;
 				PRODUCT_NAME = ZeroWaiting;
 				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
 				SWIFT_VERSION = 5.0;
@@ -306,13 +306,13 @@
 		};
 		13B07F951A680F5B00A75B9A /* Release */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = 9B599409AE8FEFA06CFB6B8D /* Pods-ZeroWaiting.release.xcconfig */;
+			baseConfigurationReference = 5DD9FFFA153AC0771A1BD43B /* Pods-ZeroWaiting.release.xcconfig */;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CLANG_ENABLE_MODULES = YES;
 				CODE_SIGN_ENTITLEMENTS = ZeroWaiting/ZeroWaiting.entitlements;
 				CURRENT_PROJECT_VERSION = 1;
-				DEVELOPMENT_TEAM = PN73MJ8XJ4;
+				DEVELOPMENT_TEAM = 39LY95WFJ2;
 				INFOPLIST_FILE = ZeroWaiting/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = ZeroWaiting;
 				IPHONEOS_DEPLOYMENT_TARGET = 15.1;
@@ -326,7 +326,7 @@
 					"-ObjC",
 					"-lc++",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = com.company.zerowaiting;
+				PRODUCT_BUNDLE_IDENTIFIER = com.sunghyun.zerowaiting;
 				PRODUCT_NAME = ZeroWaiting;
 				SWIFT_VERSION = 5.0;
 				VERSIONING_SYSTEM = "apple-generic";

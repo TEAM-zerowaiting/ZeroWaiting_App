@@ -8,8 +8,8 @@ const initializeNaverLogin = () => {
     appName: 'ZeroWaiting',
     consumerKey: '네이버에서_발급받은_Client_ID',
     consumerSecret: '네이버에서_발급받은_Client_Secret',
-    serviceUrlScheme: Platform.OS === 'ios' ? 'zerowaitingnaverlogin' : '', // iOS URL Scheme
-    disableNaverAppAuth: false, // 네이버 앱이 깔려있으면 앱으로 로그인하게 설정
+    serviceUrlSchemeIOS: Platform.OS === 'ios' ? 'zerowaitingnaverlogin' : '', // iOS URL Scheme
+    disableNaverAppAuthIOS: false, // 네이버 앱이 깔려있으면 앱으로 로그인하게 설정
   });
 };
 

@@ -7,6 +7,7 @@ import { NativeStackNavigationProp } from '@react-navigation/native-stack';
 // RootStack
 export type RootStackNavigationProp =
   NativeStackNavigationProp<RootStackParamList>;
+  
 
 // MainTab
 export type MainTabNavigationProp = CompositeNavigationProp<

@@ -34,6 +34,13 @@ export type RootStackParamList = {
     ReservationConfirm: undefined;
     WriteReview: undefined;
     SeeReciept: undefined;
+    DiscountEventPage: undefined;
+    NewStorePage: undefined;
+    RecentVisitedStorePage: undefined;
+    TimeAttackPage: undefined;
+    PriceRangeStorePage: {
+         minPrice: number; maxPrice: number 
+    };
   };
 
 export type MainTabParamList = {

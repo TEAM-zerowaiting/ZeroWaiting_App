@@ -29,6 +29,11 @@ import { PrimaryColor } from '../styles/colors/Primary';
 import MainTab from './main/MainTab';
 import { getAccessTokenRequest } from '../hooks/network/serverApi';
 import { CredentialType } from '../type/CredentialType';
+import  DiscountEventPage  from './others/shortcut/discountEvent';
+import  NewStorePage  from './others/shortcut/newStore';
+import  PriceRangeStorePage  from './others/shortcut/priceRange';
+import  RecentVisitedStorePage  from './others/shortcut/recentVisited';
+import  TimeAttackPage  from './others/shortcut/timeAttack';
 
 
 const Stack = createNativeStackNavigator<RootStackParamList>();
@@ -100,7 +105,7 @@ function RootStack() {
         <Stack.Screen name="Intro3" component={IntroScreen3} options={{ headerShown: false }} />
       </>
     }
-    {signState
+    {!signState
     ? <Stack.Screen name="SignTab" component={SignTab} options={{ headerShown: false }} />
     :
     <>
@@ -128,6 +133,31 @@ function RootStack() {
 
       <Stack.Screen name="WriteReview" component={WriteReviewScreen} options={{ headerShown: false }} />
       <Stack.Screen name="SeeReciept" component={SeeRecieptScreen} options={{ headerShown: false }} />
+      <Stack.Screen name="DiscountEventPage" 
+        component={DiscountEventPage} 
+        options={{ title: '할인/이벤트' }} // 헤더 타이틀 설정
+      />
+      <Stack.Screen 
+        name="NewStorePage" 
+        component={NewStorePage} 
+        options={{ title: '신상오픈' }} 
+      />
+      <Stack.Screen 
+        name="RecentVisitedStorePage" 
+        component={RecentVisitedStorePage} 
+        options={{ title: '최근 방문한 가게' }} 
+      />
+      <Stack.Screen 
+        name="TimeAttackPage" 
+        component={TimeAttackPage} 
+        options={{ title: '타임어택' }} 
+      />
+      <Stack.Screen 
+        name="PriceRangeStorePage" 
+        component={PriceRangeStorePage} 
+        // 가격대 페이지는 제목을 컴포넌트 내부에서 동적으로 렌더링하도록 했으므로 기본 헤더는 비워두거나 커스텀 할 수 있습니다.
+        options={{ title: '가격대별 검색' }} 
+      />
     </>
     }
     </Stack.Navigator>

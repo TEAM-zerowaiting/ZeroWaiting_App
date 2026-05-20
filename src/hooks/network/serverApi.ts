@@ -1,5 +1,5 @@
 import { loadCredential } from "../../storages/auth";
-
+import { api } from "../../api/instance";
 const BASE_URL = 'https://zero-test.kgt.pe.kr';
 
 interface SignInData {
@@ -13,6 +13,45 @@ interface SignUpData {
   phoneNumber: string,
   nickname: string
 }
+
+
+//찜한 가게 불러오기
+interface wishStoreDto {
+  dibs : number,
+  storeId : number,
+  name : string,
+  distance : number,
+  category : string,
+  imgName : string,
+  imgPath : string
+}
+
+interface WishResponse {
+  wishAll : wishStoreDto[]
+}
+
+//알림 불러오기
+interface alarmDto {
+  alarmId : number,
+  title : string,
+  date : string
+}
+
+interface AlarmResponse {
+  alarms : alarmDto[]
+}
+
+//알림 상세보기
+interface getAlarmDto extends alarmDto{
+  text : string,
+  imgName : string,
+  imgPath : string
+}
+
+interface getAlarmResponse {
+  alarms : getAlarmDto[]
+}
+
 
 export function doRequest(method: string, endpoint: string, data: SignUpData | SignInData, successCallback: any, failCallback: any) {
   const options: RequestInit = {
