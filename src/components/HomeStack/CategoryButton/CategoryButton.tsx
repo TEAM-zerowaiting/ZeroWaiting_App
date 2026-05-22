@@ -37,7 +37,6 @@ export function CategoryButton({indexNum, Category}: props) {
         { screen: 'HomeStack',
           params: {
             screen: Category ? 'Map' : ((i === 15) ? 'AllCategory' : 'Map'),
-            //params: {},
           },
         }),
     },

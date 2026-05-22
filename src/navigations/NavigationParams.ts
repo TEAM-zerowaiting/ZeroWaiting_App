@@ -3,8 +3,7 @@ import {
     FollowTabParamList,
     HomeStackParamList,
     MainTabParamList,
-    MyProfileStackParamList,
-    optionStackParamList,
+    OptionStackParamList,
     SignTabParamList,
 } from './types';
 
@@ -16,9 +15,8 @@ export type FollowTabNavigationScreenParams = NavigatorScreenParams<FollowTabPar
 export type SignTabNavigationScreenParams = NavigatorScreenParams<SignTabParamList>;
 
 export type HomeStackNavigationScreenParams = NavigatorScreenParams<HomeStackParamList>;
-export type MyProfileStackNavigationScreenParams = NavigatorScreenParams<MyProfileStackParamList>;
 
-export type OptionStackNavigationScreenParams = NavigatorScreenParams<optionStackParamList>;
+export type OptionStackNavigationScreenParams = NavigatorScreenParams<OptionStackParamList>;
 
 
 

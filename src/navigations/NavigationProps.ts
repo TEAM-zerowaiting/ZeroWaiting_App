@@ -1,6 +1,6 @@
 import { CompositeNavigationProp } from '@react-navigation/native';
 import { BottomTabNavigationProp } from '@react-navigation/bottom-tabs';
-import { FollowTabParamList, HomeStackParamList, MainTabParamList, MyProfileStackParamList, optionStackParamList, RootStackParamList, SignTabParamList } from './types';
+import { FollowTabParamList, HomeStackParamList, MainTabParamList, RootStackParamList, SignTabParamList } from './types';
 import { MaterialTopTabNavigationProp } from '@react-navigation/material-top-tabs';
 import { NativeStackNavigationProp } from '@react-navigation/native-stack';
 
@@ -28,17 +28,6 @@ export type SignTabNavigationProp = CompositeNavigationProp<
 export type HomeStackNavigationProp = CompositeNavigationProp<
     MainTabNavigationProp,
     NativeStackNavigationProp<HomeStackParamList>
->;
-// MyProfileStack
-export type MyProfileStackNavigationProp = CompositeNavigationProp<
-    MainTabNavigationProp,
-    NativeStackNavigationProp<MyProfileStackParamList>
->;
-
-// OptionStack
-export type OptionStackNavigationProp = CompositeNavigationProp<
-    MyProfileStackNavigationProp,
-    NativeStackNavigationProp<optionStackParamList>
 >;
 
 

@@ -8,27 +8,24 @@ import IntroScreen2 from './intro/IntroScreen2';
 import IntroScreen3 from './intro/IntroScreen3';
 import WishListScreen from './others/user/WishListScreen';
 import AlarmScreen from './others/alarm/AlarmScreen';
-import ProfileScreen from './others/user/ProfileScreen';
 import SearchScreen from './others/search/SearchScreen';
 import PostScreen from './others/user/PostScreen';
-import SelectScheduleInSearchScreen from './others/search/SelectScheduleInSearchScreen';
-import StoresScreen from './others/store/StoresScreen';
 import StoreScreen from './others/store/StoreScreen';
-import SelectScheduleInReservationScreen from './others/reserve/SelectScheduleInReservationScreen';
 import SelectMenuScreen from './others/reserve/SelectMenuScreen';
 import SelectMenuDetailScreen from './others/reserve/SelectMenuDetailScreen';
 import SelectTableOrTimeScreen from './others/reserve/SelectTableOrTimeScreen';
-import CartAndPaymentScreen from './others/reserve/CartAndPaymentScreen';
-import ReservationConfirmScreen from './others/reserve/ReservationConfirmScreen';
 import WriteReviewScreen from './others/usingAfter/WriteReviewScreen';
 import SeeRecieptScreen from './others/usingAfter/SeeRecieptScreen';
-import PaymentConfirmationScreen from './PaymentConfirmationScreen';
 import { isIntroPassed } from '../storages/asyncStorage';
 import { loadCredential, resetCredential, saveCredential } from '../storages/auth';
 import { PrimaryColor } from '../styles/colors/Primary';
 import MainTab from './main/MainTab';
-import { getAccessTokenRequest } from '../hooks/network/serverApi';
 import { CredentialType } from '../type/CredentialType';
+import SelectScheduleInSearchScreen from './others/search/SelectScheduleInSearchScreen';
+import OrderDetailScreen from './others/user/OrderDetailScreen';
+import StoreListScreen from './others/store/StoreListScreen';
+import PaymentConfirmationScreen from './others/PaymentConfirmationScreen';
+import OptionStack from './main/options/OptionStack';
 
 
 const Stack = createNativeStackNavigator<RootStackParamList>();
@@ -74,7 +71,7 @@ function RootStack() {
           setSignState(true);
         } else {
           // sessionToken 재발급
-          getAccessTokenRequest('GET', '/api/members/access-token', getAccessTokenSuccess, getAccessTokenFail);
+          // getAccessTokenRequest('GET', '/api/members/access-token', getAccessTokenSuccess, getAccessTokenFail);
         }
       }
     };
@@ -110,21 +107,19 @@ function RootStack() {
       <Stack.Screen name="WishList" component={WishListScreen} options={{ headerShown: false }} />
       <Stack.Screen name="Alarm" component={AlarmScreen} options={{ headerShown: false }} />
 
-      <Stack.Screen name="Profile" component={ProfileScreen} options={{ headerShown: false }} />
+      <Stack.Screen name="OptionStack" component={OptionStack} options={{ headerShown: false }} />
       <Stack.Screen name="Post" component={PostScreen} options={{ headerShown: false }} />
+      <Stack.Screen name="OrderDetail" component={OrderDetailScreen} options={{ headerShown: false }} />
 
       <Stack.Screen name="Search" component={SearchScreen} options={{ headerShown: false }} />
       <Stack.Screen name="SelectScheduleInSearch" component={SelectScheduleInSearchScreen} options={{ headerShown: false }} />
-      <Stack.Screen name="Stores" component={StoresScreen} options={{ headerShown: false }} />
+      <Stack.Screen name="StoreList" component={StoreListScreen} options={{ headerShown: false }} />
       <Stack.Screen name="Store" component={StoreScreen} options={{ headerShown: false }} />
+      <Stack.Screen name="SelectTableOrTime" component={SelectTableOrTimeScreen} options={{ headerShown: false }} />
 
-      <Stack.Screen name="SelectScheduleInReservation" component={SelectScheduleInReservationScreen} options={{ headerShown: false }} />
       <Stack.Screen name="SelectMenu" component={SelectMenuScreen} options={{ headerShown: false }} />
       <Stack.Screen name="SelectMenuDetail" component={SelectMenuDetailScreen} options={{ headerShown: false }} />
-      <Stack.Screen name="SelectTableOrTime" component={SelectTableOrTimeScreen} options={{ headerShown: false }} />
-      <Stack.Screen name="CartAndPayment" component={CartAndPaymentScreen} options={{ headerShown: false }} />
       <Stack.Screen name="PaymentConfirmation" component={PaymentConfirmationScreen} options={{ headerShown: false }} />
-      <Stack.Screen name="ReservationConfirm" component={ReservationConfirmScreen} options={{ headerShown: false }} />
 
       <Stack.Screen name="WriteReview" component={WriteReviewScreen} options={{ headerShown: false }} />
       <Stack.Screen name="SeeReciept" component={SeeRecieptScreen} options={{ headerShown: false }} />
