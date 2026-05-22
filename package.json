@@ -25,6 +25,7 @@
     "@react-navigation/native-stack": "^7.3.12",
     "@reduxjs/toolkit": "^2.8.2",
     "AsyncStorage": "^0.1.5",
+    "axios": "^1.16.1",
     "react": "19.0.0",
     "react-native": "0.79.1",
     "react-native-gesture-handler": "^2.27.2",
