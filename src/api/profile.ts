@@ -28,7 +28,6 @@ export async function getAnnouncement(): Promise<announcement[]>{
     );
     return data;
 }
-
 // 공지사항 상세보기
 export async function getAnnouncementDetail(announcementId: number): Promise<announcementDetail>{
     const { data } = await apiClient.get<announcementDetail>(

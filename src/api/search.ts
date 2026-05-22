@@ -20,6 +20,9 @@ interface searchParams{
     amenities: string[] | null;
     keyword: string | null;
 }
+
+// 본 파일은 백엔드 문서에서 앱-[검색] 구현한 것입니다. (2개 전부 가능)
+
 export async function getSearchCondition(params: searchParams): Promise<store[]>{
     const { data } = await apiClient.request<store[]>(
         {
