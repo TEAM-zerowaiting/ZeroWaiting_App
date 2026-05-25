@@ -16,7 +16,7 @@ export function doRequest(
     console.log(type, method, endpoint, data);
     try {
       let token =
-      (type === 'login' || type === 'signUp' || type === 'dupEmail' ||
+      (type === 'login' || type === 'signup' || type === 'dupEmail' ||
        type === 'dupPhone' || type === 'sendCode' || type === 'verifyCode' ||
        type === 'findEmail')
         ? null
@@ -85,14 +85,11 @@ export function doRequest(
           break;
         }
         case 'signup': {
+          const result = await response.text();
           if (response.status === 201) {
-            const result = await response.json();
-            console.log(result);
             successCallback(result);
           } else {
-            const errorText = await response.text();
-            console.log(errorText);
-            failCallback(errorText);
+            failCallback(result);
           }
           break;
         }

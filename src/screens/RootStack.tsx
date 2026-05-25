@@ -17,15 +17,15 @@ import SelectTableOrTimeScreen from './others/reserve/SelectTableOrTimeScreen';
 import WriteReviewScreen from './others/usingAfter/WriteReviewScreen';
 import SeeRecieptScreen from './others/usingAfter/SeeRecieptScreen';
 import { isIntroPassed } from '../storages/asyncStorage';
-import { loadCredential, resetCredential, saveCredential } from '../storages/auth';
 import { PrimaryColor } from '../styles/colors/Primary';
 import MainTab from './main/MainTab';
-import { CredentialType } from '../type/CredentialType';
 import SelectScheduleInSearchScreen from './others/search/SelectScheduleInSearchScreen';
 import OrderDetailScreen from './others/user/OrderDetailScreen';
 import StoreListScreen from './others/store/StoreListScreen';
 import PaymentConfirmationScreen from './others/PaymentConfirmationScreen';
 import OptionStack from './main/options/OptionStack';
+import { isLoggedIn } from '../hooks/util/utils';
+import { useAuthStore } from '../store/authStore';
 
 
 const Stack = createNativeStackNavigator<RootStackParamList>();
@@ -33,52 +33,21 @@ const Stack = createNativeStackNavigator<RootStackParamList>();
 function RootStack() {
 
   const [introState, setIntroState] = useState(false);
-  const [signState, setSignState] = useState(false);
+  const { signState, setSignState } = useAuthStore();
+
   useEffect(() => {
-    const checkIntro = async () => {
-      const introResult = await isIntroPassed();
-      if (introResult === true) {
-        setIntroState(true);
-      }
+    const init = async () => {
+      const [loggedIn, introResult] = await Promise.all([
+        isLoggedIn(),
+        isIntroPassed(),
+      ]);
+      setSignState(loggedIn);
+      setIntroState(introResult === true);
     };
 
-    const getAccessTokenSuccess = async (credentials: CredentialType) => {
-      try {
-        await saveCredential('access-token', credentials.accessToken);
-        await saveCredential('access-expiration', credentials.accessExpiration.toString());
-        await saveCredential('refresh-token', credentials.refreshToken);
-        await saveCredential('refresh-expiration', credentials.refreshExpiration.toString());
-      } catch (error) {
-        console.error(error);
-      }
-    };
-
-    const getAccessTokenFail = () => {
-      setSignState(false);
-      resetCredential('access-token');
-      resetCredential('access-expiration');
-      resetCredential('refresh-token');
-      resetCredential('refresh-expiration');
-      console.log('refresh-token 불러오기 실패');
-    };
-
-    const checkSign = async () => {
-      const sessionToken = await loadCredential('access-token');
-      const sessionExpiration = await loadCredential('access-expiration');
-      console.log(sessionToken, '+', sessionExpiration, '+', Date.now());
-      if (sessionToken !== null && sessionExpiration !== null) {
-        if (Date.now() < Number(sessionExpiration)) {
-          setSignState(true);
-        } else {
-          // sessionToken 재발급
-          // getAccessTokenRequest('GET', '/api/members/access-token', getAccessTokenSuccess, getAccessTokenFail);
-        }
-      }
-    };
-
-    checkSign();
-    checkIntro();
-  }, [signState]);
+    // eslint-disable-next-line no-void
+    void init();
+  }, []);
 
   return (
     <Stack.Navigator
@@ -97,9 +66,7 @@ function RootStack() {
         <Stack.Screen name="Intro3" component={IntroScreen3} options={{ headerShown: false }} />
       </>
     }
-    {signState
-    ? <Stack.Screen name="SignTab" component={SignTab} options={{ headerShown: false }} />
-    :
+    {signState ?
     <>
       <Stack.Screen name="MainTab" component={MainTab} options={{ headerShown: false }} />
       <Stack.Screen name="FollowTab" component={FollowTab} options={{ headerShown: false }} />
@@ -124,6 +91,7 @@ function RootStack() {
       <Stack.Screen name="WriteReview" component={WriteReviewScreen} options={{ headerShown: false }} />
       <Stack.Screen name="SeeReciept" component={SeeRecieptScreen} options={{ headerShown: false }} />
     </>
+    : <Stack.Screen name="SignTab" component={SignTab} options={{ headerShown: false }} />
     }
     </Stack.Navigator>
   );

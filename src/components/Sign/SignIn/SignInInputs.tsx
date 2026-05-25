@@ -7,15 +7,17 @@ import { useNavigation } from '@react-navigation/native';
 import { RootStackNavigationProp } from '../../../navigations/NavigationProps';
 import { authFormReducer, initialAuthState } from '../../../reducers/authFormReducer';
 import { CredentialType } from '../../../type/CredentialType';
-import { saveCredential } from '../../../storages/auth';
 import { SignTabStyle } from '../../../styles/SignTabStyle';
 import { TextInputStyle } from '../../../styles/TextInput';
-import { PrimaryColor } from '../../../styles/colors/Primary';
-import { signInRequest } from '../../../hooks/network/serverApi';
+import { Gray, PrimaryColor } from '../../../styles/colors/Primary';
+import { doRequest } from '../../../hooks/network/serverApi';
+import { saveServerTokens } from '../../../hooks/util/utils';
+import { useAuthStore } from '../../../store/authStore';
 
 export function SignInInputs() {
   const navigation = useNavigation<RootStackNavigationProp>();
   const [state, dispatch] = useReducer(authFormReducer, initialAuthState);
+  const { setSignState } = useAuthStore();
 
   const passwordRef = useRef<TextInput>(null);
   const focusPassWordInput = () => {
@@ -25,10 +27,8 @@ export function SignInInputs() {
   const doLogin = () => {
     const onLoginSuccess = async (credentials: CredentialType) => {
       try {
-        await saveCredential('access-token', credentials.accessToken);
-        await saveCredential('access-expiration', credentials.accessExpiration.toString());
-        await saveCredential('refresh-token', credentials.refreshToken);
-        await saveCredential('refresh-expiration', credentials.refreshExpiration.toString());
+        saveServerTokens(credentials.accessToken, credentials.accessExpiration, credentials.refreshToken, credentials.refreshExpiration);
+        setSignState(true);
       } catch (error) {
         console.error(error);
       }
@@ -38,7 +38,7 @@ export function SignInInputs() {
       Alert.alert('로그인 실패');
     };
 
-    signInRequest('POST', '/api/members/auth/login/user', {
+    doRequest('login', 'POST', '/api/members/auth/login/user', {
       'email': state.email,
       'password': state.password,
     }, onLoginSuccess, onLoginFail);
@@ -58,7 +58,8 @@ export function SignInInputs() {
           style={TextInputStyle.TextInput}
           value={state.email}
           onChangeText={(text) => dispatch({ type: 'SET_EMAIL', payload: text })}
-          placeholder="이메일"
+          placeholder="zerowaiting@gmail.com"
+          placeholderTextColor={Gray.GRAY3}
           onSubmitEditing={focusPassWordInput}
           keyboardType="email-address"
         />
@@ -68,6 +69,7 @@ export function SignInInputs() {
           value={state.password}
           onChangeText={(text) => dispatch({ type: 'SET_PASSWORD', payload: text })}
           placeholder="비밀번호"
+          placeholderTextColor={Gray.GRAY3}
           secureTextEntry={true}
         />
         <MainButton

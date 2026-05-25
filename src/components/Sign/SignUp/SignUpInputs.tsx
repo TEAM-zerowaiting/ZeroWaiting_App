@@ -7,7 +7,7 @@ import { SignTabStyle } from '../../../styles/SignTabStyle';
 import { TextInputStyle } from '../../../styles/TextInput';
 import { useNavigation } from '@react-navigation/native';
 import { RootStackNavigationProp } from '../../../navigations/NavigationProps';
-import { PrimaryColor } from '../../../styles/colors/Primary';
+import { Gray, PrimaryColor } from '../../../styles/colors/Primary';
 import { doRequest } from '../../../hooks/network/serverApi';
 
 export function SignUpInputs() {
@@ -58,7 +58,7 @@ export function SignUpInputs() {
       Alert.alert('회원가입 실패');
     };
 
-    doRequest('POST', '/api/members/user', {
+    doRequest('signup', 'POST', '/api/members/user', {
       'email': state.email,
       'password': state.password,
       'phoneNumber': state.phoneFirst + '-' + state.phoneSecond + '-' + state.phoneThird,
@@ -74,6 +74,7 @@ export function SignUpInputs() {
       value={state.email}
       onChangeText={(text) => dispatch({ type: 'SET_EMAIL', payload: text })}
       placeholder="이메일"
+      placeholderTextColor={Gray.GRAY3}
       onSubmitEditing={focusPassWordInput}
       maxLength={20}
       keyboardType="email-address"
@@ -84,6 +85,7 @@ export function SignUpInputs() {
       value={state.password}
       onChangeText={(text) => dispatch({ type: 'SET_PASSWORD', payload: text })}
       placeholder="비밀번호"
+      placeholderTextColor={Gray.GRAY3}
       onSubmitEditing={focusPWConfirmInput}
       secureTextEntry={true}
       maxLength={20}
@@ -94,6 +96,7 @@ export function SignUpInputs() {
       value={state.passwordConfirm}
       onChangeText={(text) => dispatch({ type: 'SET_PASSWORD_CONFIRM', payload: text })}
       placeholder="비밀번호 확인"
+      placeholderTextColor={Gray.GRAY3}
       onSubmitEditing={focusPhoneFirstInput}
       secureTextEntry={true}
       maxLength={20}
@@ -107,6 +110,7 @@ export function SignUpInputs() {
       value={state.phoneFirst}
       onChangeText={(text) => dispatch({ type: 'SET_PHONE_FIRST', payload: handleChangeText(text) })}
       placeholder="010"
+      placeholderTextColor={Gray.GRAY3}
       onSubmitEditing={focusPhoneSecondInput}
       maxLength={3}
       keyboardType="number-pad"
@@ -118,6 +122,7 @@ export function SignUpInputs() {
       value={state.phoneSecond}
       onChangeText={(text) => dispatch({ type: 'SET_PHONE_SECOND', payload: handleChangeText(text) })}
       placeholder="1234"
+      placeholderTextColor={Gray.GRAY3}
       onSubmitEditing={focusPhoneThirdInput}
       maxLength={4}
       keyboardType="number-pad"
@@ -129,6 +134,7 @@ export function SignUpInputs() {
       value={state.phoneThird}
       onChangeText={(text) => dispatch({ type: 'SET_PHONE_THIRD', payload: handleChangeText(text) })}
       placeholder="5678"
+      placeholderTextColor={Gray.GRAY3}
       onSubmitEditing={focusNickNameInput}
       maxLength={4}
       keyboardType="number-pad"
@@ -140,6 +146,7 @@ export function SignUpInputs() {
       value={state.nickName}
       onChangeText={(text) => dispatch({ type: 'SET_NICKNAME', payload: text })}
       placeholder="닉네임"
+      placeholderTextColor={Gray.GRAY3}
     />
     <MainButton
       title="회원가입"
