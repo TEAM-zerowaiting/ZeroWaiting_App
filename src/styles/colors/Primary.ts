@@ -7,7 +7,7 @@ export const PrimaryColor = {
 export const Gray = {
     GRAY1: '#F8F8F8',
     GRAY2: '#F2F4F6',
-    GRAY3: '#F0F0F0',
+    GRAY3: '#cccccc',
     GRAY4: '#7D7D7D',
     GRAY5: '#202020',
 }

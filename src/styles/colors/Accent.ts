@@ -1,7 +1,7 @@
 // 강조 색상
 export const AccentColor = {
-  kakao: '#FFE812',
-  naver: '#00B900',
+  kakao: '#FEE500',
+  naver: '#03C75A',
   yellow: '#FDB900',
 };
 
