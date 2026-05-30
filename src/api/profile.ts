@@ -1,159 +1,176 @@
-import { loadCredential } from "../storages/auth";
-import { api } from "./instance";
+import { apiClient, extractErrorMessage } from './client';
+import {
+  announcement,
+  announcementDetail,
+  profile,
+} from '../type/profileType';
 
-// 1:1 문의 요청
-interface iqrPersonalDto{
-  title : string,
-  test : string
+// --- 프로필 · 공지 (feat/apiJaemin) ---
+
+export async function getProfile(): Promise<profile> {
+  const { data } = await apiClient.get<profile>('/api/profile');
+  return data;
 }
 
-type iqrPersonalImg = File;
-
-//개선사항 요청
-interface IqrImproveDto{
-  title : string,
-  test : string
+export async function changeNickname(nickname: string): Promise<void> {
+  const { data } = await apiClient.patch<void>('/api/profile/nickname', {
+    nickname,
+  });
+  return data;
 }
 
-type IqrImprovelImg = File;
+export async function getAnnouncement(): Promise<announcement[]> {
+  const { data } = await apiClient.get<announcement[]>('/api/announcement');
+  return data;
+}
 
-//이용약관 불러오기
-interface tosDto {
-  tosId : number,
-  title : string,
-  text : string,
-  date : string
+export async function getAnnouncementDetail(
+  announcementId: number,
+): Promise<announcementDetail> {
+  const { data } = await apiClient.get<announcementDetail>(
+    `/api/profile/announcement/${announcementId}`,
+  );
+  return data;
+}
+
+// --- 문의 · 약관 (develope) ---
+
+interface IqrPersonalDto {
+  title: string;
+  test: string;
+}
+
+type IqrPersonalImg = File;
+
+interface IqrImproveDto {
+  title: string;
+  test: string;
+}
+
+type IqrImproveImg = File;
+
+interface TosDto {
+  tosId: number;
+  title: string;
+  text: string;
+  date: string;
 }
 
 interface TosResponse {
-  tosList : tosDto[],
-  subTos : string
+  tosList: TosDto[];
+  subTos: string;
 }
 
-//개인정보 처리방침 불러오기
-interface privacyPolicyDto {
-  privacyPolicyid : number,
-  title : string,
-  text : string,
-  date : string
+interface PrivacyPolicyDto {
+  privacyPolicyid: number;
+  title: string;
+  text: string;
+  date: string;
 }
 
 interface PrivacyPolicyResponse {
-  privacyPolicy : privacyPolicyDto[],
-  subPrivacyPolicy : string
+  privacyPolicy: PrivacyPolicyDto[];
+  subPrivacyPolicy: string;
 }
 
-//위치정보 이용약관 불러오기
-interface locationPolicyDto {
-  locationPolicyId : number,
-  title : string,
-  text : string,
-  date : string
+interface LocationPolicyDto {
+  locationPolicyId: number;
+  title: string;
+  text: string;
+  date: string;
 }
 
 interface LocationPolicyResponse {
-  locationPolicy : locationPolicyDto,
-  sublocationPolicy : string
+  locationPolicy: LocationPolicyDto;
+  sublocationPolicy: string;
 }
 
-export async function submitPersonalInquiry( img: iqrPersonalImg, data : iqrPersonalDto ){
-    try {
-        const accessToken=await loadCredential(`accessToken`);
-        const formData = new FormData();
-        const blobData = new Blob([JSON.stringify(data)],{
-            type :  `application/json`
-        });
-        formData.append("inquiryImg",img);
-        formData.append("inquiryDto",blobData);
-    
-        const response = await api.post(`/api/inquiry/personal`, formData,{
-            headers : {
-                Authorization : `Bearer ${accessToken}`
-            }
-        });
-        if(response.status===201)
-        {
-            return true;
-        }
-    } catch (error) {
-        alert("1대1 문의실패" + error);
-    }
+const multipartHeaders = {
+  'Content-Type': 'multipart/form-data',
+};
+
+function buildInquiryFormData(
+  img: IqrPersonalImg | IqrImproveImg,
+  data: IqrPersonalDto | IqrImproveDto,
+): FormData {
+  const formData = new FormData();
+  const blobData = new Blob([JSON.stringify(data)], {
+    type: 'application/json',
+  });
+  formData.append('inquiryImg', img);
+  formData.append('inquiryDto', blobData);
+  return formData;
 }
 
-export async function submitImproveInquiry( img : IqrImprovelImg, data : IqrImproveDto)
-{
-    try {
-        const accessToken = await loadCredential(`accessToken`);
-        const formData = new FormData();
-        const blobData = new Blob([JSON.stringify(data)],{
-            type : `application/json`
-        });
-        formData.append("inquiryImg",img);
-        formData.append("inquiryDto",blobData);
-
-        const response = await api.post(`/api/inquiry/personal`,formData,{
-            headers : {
-                Authorization : `Bearer ${accessToken}`
-            }
-        });
-        if(response.status===201)
-        {
-            return true;
-        }
-
-    } catch (error) {
-        
-        alert("개선 제안 실패" + error);
-    }
+export async function submitPersonalInquiry(
+  img: IqrPersonalImg,
+  data: IqrPersonalDto,
+): Promise<boolean | undefined> {
+  try {
+    const response = await apiClient.post(
+      '/api/inquiry/personal',
+      buildInquiryFormData(img, data),
+      { headers: multipartHeaders },
+    );
+    return response.status === 201;
+  } catch (error) {
+    alert('1대1 문의실패' + extractErrorMessage(error));
+  }
 }
 
-export async function getTos() {
-    try {
-        const accessToken = await loadCredential(`accessToken`);
-        const response = await api.get<TosResponse>('/api/tos',{
-            headers : {
-                Authorization : `Bearer ${accessToken}`
-            }
-        })
-        if(response.status===200)
-        {
-            return response.data;
-        }
-    } catch (error) {
-        alert("이용약관 불러오기 실패" + error);  
-    }
+export async function submitImproveInquiry(
+  img: IqrImproveImg,
+  data: IqrImproveDto,
+): Promise<boolean | undefined> {
+  try {
+    const response = await apiClient.post(
+      '/api/inquiry/personal',
+      buildInquiryFormData(img, data),
+      { headers: multipartHeaders },
+    );
+    return response.status === 201;
+  } catch (error) {
+    alert('개선 제안 실패' + extractErrorMessage(error));
+  }
 }
 
-export async function getPrivacyPolicy() {
-    try {
-        const accessToken = await loadCredential(`accessToken`);
-        const response = await api.get<PrivacyPolicyResponse>(`/api/policy/privacy`,{
-            headers : {
-                Authorization : `Bearer ${accessToken}`
-            }       
-        });
-        if(response.status===200)
-        {
-            return response.data;
-        }
-    } catch (error) {
-        alert("개인정보 처리방침 불러오기 실패" + error);
+export async function getTos(): Promise<TosResponse | undefined> {
+  try {
+    const response = await apiClient.get<TosResponse>('/api/tos');
+    if (response.status === 200) {
+      return response.data;
     }
+  } catch (error) {
+    alert('이용약관 불러오기 실패' + extractErrorMessage(error));
+  }
 }
 
-export async function getLocationPolicy() {
-    try {
-        const accessToken = await loadCredential(`accessToken`);
-        const response = await api.get<LocationPolicyResponse>('/api/policy/location',{
-            headers : {
-                Authorization : `Bearer ${accessToken}`
-            }
-        });
-        if(response.status===200)
-        {
-            return response.data;
-        }
-    } catch (error) {
-       alert("위치정보 이용약관 불러오기 실패" + error) 
+export async function getPrivacyPolicy(): Promise<
+  PrivacyPolicyResponse | undefined
+> {
+  try {
+    const response = await apiClient.get<PrivacyPolicyResponse>(
+      '/api/policy/privacy',
+    );
+    if (response.status === 200) {
+      return response.data;
     }
+  } catch (error) {
+    alert('개인정보 처리방침 불러오기 실패' + extractErrorMessage(error));
+  }
+}
+
+export async function getLocationPolicy(): Promise<
+  LocationPolicyResponse | undefined
+> {
+  try {
+    const response = await apiClient.get<LocationPolicyResponse>(
+      '/api/policy/location',
+    );
+    if (response.status === 200) {
+      return response.data;
+    }
+  } catch (error) {
+    alert('위치정보 이용약관 불러오기 실패' + extractErrorMessage(error));
+  }
 }
